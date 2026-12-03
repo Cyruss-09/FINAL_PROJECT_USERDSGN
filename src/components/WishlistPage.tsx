@@ -29,7 +29,7 @@ export function WishlistPage({
                     My Wishlist
                 </h1>
                 <p className="mt-1 text-sm text-slate-600">
-                    Mga larong gusto mong bilhin o laruin.{' '}
+                    Games you want to buy or play.{' '}
                     <strong className="font-mono text-slate-900">
                         {wishlistGames.length}
                     </strong>{' '}
