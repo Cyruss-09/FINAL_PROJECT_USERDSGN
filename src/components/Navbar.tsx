@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useWishlist } from '../hooks/useWishlist';
 import type { ActivePage, Game } from '../types/game';
 import { formatPeso } from '../utils/currency';
 import { GameArtwork } from './GameArtwork';
@@ -34,6 +35,7 @@ export function Navbar({
 }: NavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const { wishlist } = useWishlist();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -51,14 +53,14 @@ export function Navbar({
   const trimmed = searchQuery.trim().toLowerCase();
   const quickMatches = trimmed
     ? games
-        .filter(
-          (g) =>
-            g.title.toLowerCase().includes(trimmed) ||
-            g.developer.toLowerCase().includes(trimmed) ||
-            g.genres.some((genre) => genre.toLowerCase().includes(trimmed)) ||
-            g.tags.some((tag) => tag.toLowerCase().includes(trimmed)),
-        )
-        .slice(0, 5)
+      .filter(
+        (g) =>
+          g.title.toLowerCase().includes(trimmed) ||
+          g.developer.toLowerCase().includes(trimmed) ||
+          g.genres.some((genre) => genre.toLowerCase().includes(trimmed)) ||
+          g.tags.some((tag) => tag.toLowerCase().includes(trimmed)),
+      )
+      .slice(0, 5)
     : [];
 
   const handleSubmitSearch = (e: React.FormEvent) => {
@@ -97,6 +99,7 @@ export function Navbar({
                 { id: 'home', label: 'Home' },
                 { id: 'browse', label: 'Browse & Search' },
                 { id: 'library', label: 'My Library' },
+                { id: 'wishlist', label: 'Wishlist' },
               ] as const
             ).map((tab) => {
               const isActive =
@@ -107,16 +110,21 @@ export function Navbar({
                   key={tab.id}
                   type="button"
                   onClick={() => onNavigate(tab.id)}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-red-50 text-red-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
+                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${isActive
+                    ? 'bg-red-50 text-red-700'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    }`}
                 >
                   {tab.label}
                   {tab.id === 'library' && (
                     <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
                       {ownedIds.length + games.filter((g) => g.isFree).length}
+                    </span>
+
+                  )}
+                  {tab.id === 'wishlist' && wishlist.length > 0 && (
+                    <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
+                      {wishlist.length}
                     </span>
                   )}
                 </button>
@@ -276,11 +284,10 @@ export function Navbar({
             key={tab.id}
             type="button"
             onClick={() => onNavigate(tab.id)}
-            className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${
-              activePage === tab.id
-                ? 'bg-red-50 text-red-700'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${activePage === tab.id
+              ? 'bg-red-50 text-red-700'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             {tab.label}
           </button>

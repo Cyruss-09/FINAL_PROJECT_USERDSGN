@@ -8,6 +8,7 @@ import { LibraryPage } from './components/LibraryPage';
 import { Navbar } from './components/Navbar';
 import { PaymentModal } from './components/PaymentModal';
 import { GAMES_CATALOG } from './data/games';
+import { WishlistPage } from './components/WishlistPage';
 import type {
   ActivePage,
   Game,
@@ -266,6 +267,16 @@ export function App() {
             onPlayGame={handlePlayGame}
             onBuyGame={handleBuyGame}
             onOpenBrowse={() => handleNavigate('browse')}
+          />
+        )}
+        {activePage === 'wishlist' && (
+          <WishlistPage
+            games={GAMES_CATALOG}
+            isOwned={(game) => game.isFree || ownedIds.includes(game.id)}
+            onSelect={handleSelectGame}
+            onPlay={handlePlayGame}
+            onBuy={handleBuyGame}
+            onBrowse={() => handleNavigate('browse')}
           />
         )}
       </main>

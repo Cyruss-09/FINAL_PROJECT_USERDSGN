@@ -112,4 +112,4 @@ export type SortOption =
   | 'price-desc'
   | 'newest';
 
-export type ActivePage = 'home' | 'browse' | 'details' | 'library';
+export type ActivePage = 'home' | 'browse' | 'details' | 'library' | 'wishlist';
