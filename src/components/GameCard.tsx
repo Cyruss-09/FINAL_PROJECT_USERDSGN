@@ -1,3 +1,4 @@
+import WishlistButton from "./WishlistButton";
 import type { Game } from '../types/game';
 import { formatPeso } from '../utils/currency';
 import { GameArtwork } from './GameArtwork';

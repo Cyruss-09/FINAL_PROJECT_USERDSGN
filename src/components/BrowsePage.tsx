@@ -219,11 +219,10 @@ export function BrowsePage({
                 key={genre}
                 type="button"
                 onClick={() => onGenreChange(genre)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  active
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${active
                     ? 'bg-red-600 text-white shadow-xs'
                     : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700'
-                }`}
+                  }`}
               >
                 {genre}
               </button>
