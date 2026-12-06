@@ -19,6 +19,7 @@ interface GameLauncherModalProps {
 
 interface TargetOrb {
   x: number;
+
   y: number;
   vx: number;
   vy: number;

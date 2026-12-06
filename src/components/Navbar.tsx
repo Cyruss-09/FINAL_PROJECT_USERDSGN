@@ -1,16 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { useWishlist } from '../hooks/useWishlist';
-import type { ActivePage, Game } from '../types/game';
-import { formatPeso } from '../utils/currency';
-import { GameArtwork } from './GameArtwork';
+import { useEffect, useRef, useState } from "react";
+import { useWishlist } from "../hooks/useWishlist";
+import type { ActivePage, Game, UserAccount } from "../types/game";
+import { formatPeso } from "../utils/currency";
+import { GameArtwork } from "./GameArtwork";
 import {
   GamepadIcon,
   LockIcon,
+  MoonIcon,
   SearchIcon,
+  SunIcon,
   UnlockIcon,
   WalletIcon,
   XIcon,
-} from './Icons';
+} from "./Icons";
 
 interface NavbarProps {
   activePage: ActivePage;
@@ -21,6 +23,10 @@ interface NavbarProps {
   games: Game[];
   ownedIds: string[];
   walletBalance: number;
+  currentUser: UserAccount | null;
+  onLogout: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
 }
 
 export function Navbar({
@@ -32,6 +38,10 @@ export function Navbar({
   games,
   ownedIds,
   walletBalance,
+  currentUser,
+  onLogout,
+  theme,
+  onToggleTheme,
 }: NavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,27 +56,27 @@ export function Navbar({
         setDropdownOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const trimmed = searchQuery.trim().toLowerCase();
   const quickMatches = trimmed
     ? games
-      .filter(
-        (g) =>
-          g.title.toLowerCase().includes(trimmed) ||
-          g.developer.toLowerCase().includes(trimmed) ||
-          g.genres.some((genre) => genre.toLowerCase().includes(trimmed)) ||
-          g.tags.some((tag) => tag.toLowerCase().includes(trimmed)),
-      )
-      .slice(0, 5)
+        .filter(
+          (g) =>
+            g.title.toLowerCase().includes(trimmed) ||
+            g.developer.toLowerCase().includes(trimmed) ||
+            g.genres.some((genre) => genre.toLowerCase().includes(trimmed)) ||
+            g.tags.some((tag) => tag.toLowerCase().includes(trimmed)),
+        )
+        .slice(0, 5)
     : [];
 
   const handleSubmitSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setDropdownOpen(false);
-    onNavigate('browse');
+    onNavigate("browse");
   };
 
   return (
@@ -76,7 +86,7 @@ export function Navbar({
         <div className="flex items-center gap-6">
           <button
             type="button"
-            onClick={() => onNavigate('home')}
+            onClick={() => onNavigate("home")}
             className="group flex items-center gap-2.5 text-left focus:outline-none"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-md shadow-red-600/25 transition-transform group-hover:scale-105">
@@ -93,36 +103,39 @@ export function Navbar({
           </button>
 
           {/* Navigation Tabs */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav
+            className="hidden items-center gap-1 md:flex"
+            aria-label="Primary"
+          >
             {(
               [
-                { id: 'home', label: 'Home' },
-                { id: 'browse', label: 'Browse & Search' },
-                { id: 'library', label: 'My Library' },
-                { id: 'wishlist', label: 'Wishlist' },
+                { id: "home", label: "Home" },
+                { id: "browse", label: "Browse & Search" },
+                { id: "library", label: "My Library" },
+                { id: "wishlist", label: "Wishlist" },
               ] as const
             ).map((tab) => {
               const isActive =
                 activePage === tab.id ||
-                (activePage === 'details' && tab.id === 'browse');
+                (activePage === "details" && tab.id === "browse");
               return (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => onNavigate(tab.id)}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${isActive
-                    ? 'bg-red-50 text-red-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
+                  className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "bg-red-50 text-red-700"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
                 >
                   {tab.label}
-                  {tab.id === 'library' && (
+                  {tab.id === "library" && (
                     <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
                       {ownedIds.length + games.filter((g) => g.isFree).length}
                     </span>
-
                   )}
-                  {tab.id === 'wishlist' && wishlist.length > 0 && (
+                  {tab.id === "wishlist" && wishlist.length > 0 && (
                     <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
                       {wishlist.length}
                     </span>
@@ -156,7 +169,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => {
-                  onSearchChange('');
+                  onSearchChange("");
                   setDropdownOpen(false);
                 }}
                 aria-label="Clear search"
@@ -180,7 +193,8 @@ export function Navbar({
                 <>
                   <div className="divide-y divide-slate-100">
                     {quickMatches.map((game) => {
-                      const unlocked = game.isFree || ownedIds.includes(game.id);
+                      const unlocked =
+                        game.isFree || ownedIds.includes(game.id);
                       return (
                         <button
                           key={game.id}
@@ -200,7 +214,7 @@ export function Navbar({
                               {game.title}
                             </p>
                             <p className="truncate text-xs text-slate-500">
-                              {game.genres.join(' · ')} · {game.developer}
+                              {game.genres.join(" · ")} · {game.developer}
                             </p>
                           </div>
                           <div className="shrink-0 text-right">
@@ -228,21 +242,22 @@ export function Navbar({
                     type="button"
                     onClick={() => {
                       setDropdownOpen(false);
-                      onNavigate('browse');
+                      onNavigate("browse");
                     }}
                     className="w-full border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-center text-xs font-semibold text-red-600 hover:bg-red-50"
                   >
-                    View all search &amp; filter options for &ldquo;{searchQuery}&rdquo; →
+                    View all search &amp; filter options for &ldquo;
+                    {searchQuery}&rdquo; →
                   </button>
                 </>
               ) : (
                 <div className="p-4 text-center text-sm text-slate-500">
-                  No games matched &ldquo;{searchQuery}&rdquo;.{' '}
+                  No games matched &ldquo;{searchQuery}&rdquo;.{" "}
                   <button
                     type="button"
                     onClick={() => {
                       setDropdownOpen(false);
-                      onNavigate('browse');
+                      onNavigate("browse");
                     }}
                     className="font-semibold text-red-600 hover:underline"
                   >
@@ -254,11 +269,27 @@ export function Navbar({
           )}
         </div>
 
-        {/* Right Wallet */}
+        {/* Right Wallet & Auth */}
         <div className="order-2 flex items-center gap-2.5 md:order-3">
           <button
             type="button"
-            onClick={() => onNavigate('library')}
+            onClick={onToggleTheme}
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            {theme === "dark" ? (
+              <SunIcon className="h-4 w-4" />
+            ) : (
+              <MoonIcon className="h-4 w-4" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate("library")}
             className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:border-red-300 hover:bg-red-50/50"
             title="NovaPlay Store Wallet & Purchased Games"
           >
@@ -268,28 +299,74 @@ export function Navbar({
               {formatPeso(walletBalance)}
             </span>
           </button>
+
+          {currentUser ? (
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+              <span className="max-w-24 truncate font-semibold text-slate-800">
+                {currentUser.username}
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="rounded-md px-1.5 py-0.5 font-semibold text-red-600 transition-colors hover:bg-red-50"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate("login")}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                activePage === "login"
+                  ? "bg-red-700 text-white"
+                  : "bg-red-600 text-white shadow-xs hover:bg-red-700"
+              }`}
+            >
+              Sign In
+            </button>
+          )}
         </div>
       </div>
 
       {/* Mobile Navigation */}
-      <div className="flex border-t border-slate-100 bg-white px-4 py-1.5 md:hidden">
+      <div className="grid grid-cols-5 border-t border-slate-100 bg-white px-2 py-1.5 md:hidden">
         {(
           [
-            { id: 'home', label: 'Home' },
-            { id: 'browse', label: 'Search & Browse' },
-            { id: 'library', label: 'My Library' },
+            { id: "home", label: "Home" },
+            { id: "browse", label: "Browse" },
+            { id: "recent", label: "Recent" },
+            { id: "library", label: "Library" },
+            { id: "wishlist", label: "Wishlist" },
           ] as const
         ).map((tab) => (
           <button
             key={tab.id}
             type="button"
-            onClick={() => onNavigate(tab.id)}
-            className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors ${activePage === tab.id
-              ? 'bg-red-50 text-red-700'
-              : 'text-slate-600 hover:text-slate-900'
-              }`}
+            onClick={() => {
+              if (tab.id === "recent") {
+                onNavigate("home");
+                window.setTimeout(() => {
+                  document
+                    .getElementById("recently-played")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              } else {
+                onNavigate(tab.id);
+              }
+            }}
+            className={`relative rounded-lg px-1 py-1.5 text-[10px] font-semibold transition-colors ${
+              activePage === tab.id
+                ? "bg-red-50 text-red-700"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
           >
             {tab.label}
+            {tab.id === "wishlist" && wishlist.length > 0 && (
+              <span className="absolute right-1 top-0 rounded-full bg-red-600 px-1 text-[8px] leading-3 text-white">
+                {wishlist.length}
+              </span>
+            )}
           </button>
         ))}
       </div>
