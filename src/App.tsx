@@ -5,6 +5,7 @@ import { GameLauncherModal } from './components/GameLauncherModal';
 import { HomePage } from './components/HomePage';
 import { GamepadIcon } from './components/Icons';
 import { LibraryPage } from './components/LibraryPage';
+import { LoginPage } from './components/LoginPage';
 import { Navbar } from './components/Navbar';
 import { PaymentModal } from './components/PaymentModal';
 import { GAMES_CATALOG } from './data/games';
@@ -18,11 +19,13 @@ import type {
   PriceFilter,
   PurchaseReceipt,
   SortOption,
+  UserAccount,
 } from './types/game';
 
 const STORAGE_OWNED = 'novaplay_owned_ids_php_v1';
 const STORAGE_RECEIPTS = 'novaplay_receipts_php_v1';
 const STORAGE_WALLET = 'novaplay_wallet_php_v1';
+const STORAGE_USER = 'novaplay_user_v1';
 
 function readStoredJson<T>(key: string, fallback: T): T {
   try {
@@ -63,6 +66,11 @@ export function App() {
   const [checkoutGame, setCheckoutGame] = useState<Game | null>(null);
   const [playingGame, setPlayingGame] = useState<Game | null>(null);
 
+  // Auth State
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(() =>
+    readStoredJson<UserAccount | null>(STORAGE_USER, null),
+  );
+
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_OWNED, JSON.stringify(ownedIds));
@@ -90,16 +98,38 @@ export function App() {
     }
   }, [walletBalance]);
 
+  useEffect(() => {
+    try {
+      if (currentUser) {
+        window.localStorage.setItem(STORAGE_USER, JSON.stringify(currentUser));
+      } else {
+        window.localStorage.removeItem(STORAGE_USER);
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [currentUser]);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavigate = (page: ActivePage) => {
-    if (page !== 'details') {
+    if (page !== 'details' && page !== 'login') {
       setPreviousPage(page);
     }
     setActivePage(page);
     scrollToTop();
+  };
+
+  const handleLogin = (user: UserAccount) => {
+    setCurrentUser(user);
+    setActivePage(previousPage === 'login' ? 'home' : previousPage);
+    scrollToTop();
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
   };
 
   const handleSelectGame = (gameId: string) => {
@@ -200,6 +230,8 @@ export function App() {
         games={GAMES_CATALOG}
         ownedIds={ownedIds}
         walletBalance={walletBalance}
+        currentUser={currentUser}
+        onLogout={handleLogout}
       />
 
       <main className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
@@ -277,6 +309,14 @@ export function App() {
             onPlay={handlePlayGame}
             onBuy={handleBuyGame}
             onBrowse={() => handleNavigate('browse')}
+          />
+        )}
+        {activePage === 'login' && (
+          <LoginPage
+            onLogin={handleLogin}
+            onCancel={() =>
+              handleNavigate(previousPage === 'login' ? 'home' : previousPage)
+            }
           />
         )}
       </main>

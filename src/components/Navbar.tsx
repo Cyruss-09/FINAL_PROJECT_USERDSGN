@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useWishlist } from '../hooks/useWishlist';
-import type { ActivePage, Game } from '../types/game';
+import type { ActivePage, Game, UserAccount } from '../types/game';
 import { formatPeso } from '../utils/currency';
 import { GameArtwork } from './GameArtwork';
 import {
@@ -21,6 +21,8 @@ interface NavbarProps {
   games: Game[];
   ownedIds: string[];
   walletBalance: number;
+  currentUser: UserAccount | null;
+  onLogout: () => void;
 }
 
 export function Navbar({
@@ -32,6 +34,8 @@ export function Navbar({
   games,
   ownedIds,
   walletBalance,
+  currentUser,
+  onLogout,
 }: NavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -254,7 +258,7 @@ export function Navbar({
           )}
         </div>
 
-        {/* Right Wallet */}
+        {/* Right Wallet & Auth */}
         <div className="order-2 flex items-center gap-2.5 md:order-3">
           <button
             type="button"
@@ -268,6 +272,33 @@ export function Navbar({
               {formatPeso(walletBalance)}
             </span>
           </button>
+
+          {currentUser ? (
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs">
+              <span className="max-w-24 truncate font-semibold text-slate-800">
+                {currentUser.username}
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="rounded-md px-1.5 py-0.5 font-semibold text-red-600 transition-colors hover:bg-red-50"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('login')}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                activePage === 'login'
+                  ? 'bg-red-700 text-white'
+                  : 'bg-red-600 text-white shadow-xs hover:bg-red-700'
+              }`}
+            >
+              Sign In
+            </button>
+          )}
         </div>
       </div>
 
