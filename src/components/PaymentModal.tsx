@@ -221,11 +221,10 @@ export function PaymentModal({
                         setMethod(item.id);
                         setError('');
                       }}
-                      className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 text-xs font-semibold transition-colors ${
-                        active
-                          ? 'border-red-600 bg-red-50 text-red-700'
-                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                      }`}
+                      className={`flex flex-col items-center gap-1.5 rounded-xl border p-3 text-xs font-semibold transition-colors ${active
+                        ? 'border-red-600 bg-red-50 text-red-700'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                        }`}
                     >
                       <Icon className="h-4 w-4" />
                       {item.label}

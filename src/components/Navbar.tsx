@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useWishlist } from '../hooks/useWishlist';
 import type { ActivePage, Game } from '../types/game';
 import { formatPeso } from '../utils/currency';
 import { GameArtwork } from './GameArtwork';
@@ -35,7 +34,6 @@ export function Navbar({
 }: NavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const { wishlist } = useWishlist();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -99,7 +97,6 @@ export function Navbar({
                 { id: 'home', label: 'Home' },
                 { id: 'browse', label: 'Browse & Search' },
                 { id: 'library', label: 'My Library' },
-                { id: 'wishlist', label: 'Wishlist' },
               ] as const
             ).map((tab) => {
               const isActive =
@@ -119,12 +116,6 @@ export function Navbar({
                   {tab.id === 'library' && (
                     <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
                       {ownedIds.length + games.filter((g) => g.isFree).length}
-                    </span>
-
-                  )}
-                  {tab.id === 'wishlist' && wishlist.length > 0 && (
-                    <span className="ml-1.5 rounded-full bg-red-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-red-700">
-                      {wishlist.length}
                     </span>
                   )}
                 </button>

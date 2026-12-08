@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Game } from '../types/game';
 
 interface GameArtworkProps {
@@ -14,8 +14,11 @@ export function GameArtwork({ game, variant, className = '' }: GameArtworkProps)
       ? (screenshots[variant]?.imageUrl ?? coverImage)
       : coverImage;
 
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const imgFailed = failedUrl === activeUrl;
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [activeUrl]);
 
   const v = variant ?? 0;
   const gradId = `grad-${id}-${v}`;
@@ -39,7 +42,7 @@ export function GameArtwork({ game, variant, className = '' }: GameArtworkProps)
           }
           loading="lazy"
           referrerPolicy="no-referrer"
-          onError={() => setFailedUrl(activeUrl)}
+          onError={() => setImgFailed(true)}
           className="h-full w-full object-cover object-center"
         />
       ) : (
