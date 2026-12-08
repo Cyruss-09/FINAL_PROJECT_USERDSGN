@@ -29,7 +29,7 @@ export function WishlistPage({
                     My Wishlist
                 </h1>
                 <p className="mt-1 text-sm text-slate-600">
-                    Games you want to buy or play.{' '}
+                    Games you want to buy or play{' '}
                     <strong className="font-mono text-slate-900">
                         {wishlistGames.length}
                     </strong>{' '}
@@ -43,7 +43,7 @@ export function WishlistPage({
                         Your wishlist is empty
                     </p>
                     <p className="mt-1 text-sm text-slate-500">
-                        I-click ang heart sa isang laro para ma-save dito.
+                        Click the heart on a game to save it here.
                     </p>
                     <button
                         type="button"

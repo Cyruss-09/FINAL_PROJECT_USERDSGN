@@ -43,3 +43,69 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #dc2626;
 }
+
+/* Dark mode overrides for the existing Tailwind utility classes */
+html.dark {
+  color-scheme: dark;
+  background: #020617;
+}
+
+html.dark body,
+html.dark #root {
+  background: #020617;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/80 {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95 {
+  background-color: #0f172a !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155 !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #334155 !important;
+}
+
+html.dark .placeholder-slate-400::placeholder {
+  color: #64748b !important;
+}
+
+html.dark .shadow-slate-900\/5,
+html.dark .shadow-slate-900\/15 {
+  --tw-shadow-color: rgb(0 0 0 / 0.35);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}

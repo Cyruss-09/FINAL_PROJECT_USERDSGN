@@ -66,12 +66,16 @@ export function GameCard({
         </div>
 
         {/* Rating pill */}
-
-        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-lg bg-white/95 px-2 py-0.5 text-xs font-bold text-slate-900 shadow backdrop-blur">
+        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-lg bg-white/95 px-2 py-1 text-xs font-bold text-slate-900 shadow backdrop-blur">
           <StarIcon className="h-3.5 w-3.5 text-red-600" />
           <span className="font-mono">{game.rating.toFixed(1)}</span>
-          <WishlistButton gameId={game.id} className="absolute bottom-3 right-3 z-10" />
         </div>
+
+        {/* Wishlist heart */}
+        <WishlistButton
+          gameId={game.id}
+          className="absolute bottom-3 right-3 z-20 h-11 w-11 border border-white/80 bg-white text-slate-500 shadow-lg backdrop-blur sm:h-10 sm:w-10"
+        />
       </div>
 
       {/* Body */}

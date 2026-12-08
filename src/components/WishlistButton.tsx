@@ -14,18 +14,19 @@ export default function WishlistButton({ gameId, className = "" }: Props) {
             type="button"
             aria-label={active ? "Remove from wishlist" : "Add to wishlist"}
             aria-pressed={active}
+            title={active ? "Remove from wishlist" : "Add to wishlist"}
             onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 toggleWishlist(gameId);
             }}
-            className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow transition hover:scale-110 ${active ? "text-red-600" : "text-slate-500"
+            className={`flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-slate-500 shadow-md ring-1 ring-slate-200 transition-all duration-200 hover:scale-105 hover:text-red-600 active:scale-95 ${active ? "text-red-600 ring-red-300" : ""
                 } ${className}`}
         >
             <svg
                 viewBox="0 0 24 24"
-                width="18"
-                height="18"
+                width="20"
+                height="20"
                 fill={active ? "currentColor" : "none"}
                 stroke="currentColor"
                 strokeWidth="2"

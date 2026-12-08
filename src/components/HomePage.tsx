@@ -5,6 +5,7 @@ import { GameArtwork } from './GameArtwork';
 import { GameCard } from './GameCard';
 import {
   ChevronRightIcon,
+  ClockIcon,
   FlameIcon,
   LockIcon,
   PlayIcon,
@@ -18,6 +19,7 @@ import {
 interface HomePageProps {
   games: Game[];
   ownedIds: string[];
+  recentlyPlayedIds: string[];
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onQuickGenreSelect: (genre: Genre | 'All') => void;
@@ -41,6 +43,7 @@ const QUICK_GENRES: (Genre | 'All')[] = [
 export function HomePage({
   games,
   ownedIds,
+  recentlyPlayedIds,
   searchQuery,
   onSearchChange,
   onQuickGenreSelect,
@@ -55,6 +58,9 @@ export function HomePage({
   const heroGame = featuredGames[heroIndex] ?? games[0];
   const heroOwned = heroGame.isFree || ownedIds.includes(heroGame.id);
 
+  const recentlyPlayedGames = recentlyPlayedIds
+    .map((id) => games.find((game) => game.id === id))
+    .filter((game): game is Game => Boolean(game));
   const freeGames = games.filter((g) => g.isFree);
   const topGames = games
     .filter((g) => g.isTopGame)
@@ -200,6 +206,34 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {recentlyPlayedGames.length > 0 && (
+        <section id="recently-played" aria-labelledby="recently-played-heading">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-600">
+                <ClockIcon className="h-4 w-4" />
+                Your Activity
+              </div>
+              <h2 id="recently-played-heading" className="font-display text-2xl font-bold text-slate-900">
+                Recently Played
+              </h2>
+            </div>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {recentlyPlayedGames.slice(0, 4).map((game) => (
+              <GameCard
+                key={game.id}
+                game={game}
+                isOwned={game.isFree || ownedIds.includes(game.id)}
+                onSelect={onSelectGame}
+                onPlay={onPlayGame}
+                onBuy={onBuyGame}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Quick Search & Genre Bar */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">

@@ -112,4 +112,16 @@ export type SortOption =
   | 'price-desc'
   | 'newest';
 
-export type ActivePage = 'home' | 'browse' | 'details' | 'library' | 'wishlist';
+export interface UserAccount {
+  id: string;
+  username: string;
+  email: string;
+}
+
+export type ActivePage =
+  | 'home'
+  | 'browse'
+  | 'details'
+  | 'library'
+  | 'wishlist'
+  | 'login';
