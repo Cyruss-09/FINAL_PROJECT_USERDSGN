@@ -210,3 +210,30 @@ export function SunIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function NovaPlayLogoIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" fill="none" {...props}>
+      <path
+        d="M16 3L27.5 8.8V18.2C27.5 23.9 22.4 27.9 16 29.5C9.6 27.9 4.5 23.9 4.5 18.2V8.8L16 3Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M11.2 9.4C11.2 8.65 12.04 8.2 12.68 8.62L23.2 15.48C23.76 15.85 23.76 16.65 23.2 17.02L12.68 23.88C12.04 24.3 11.2 23.85 11.2 23.1V9.4Z"
+        fill="currentColor"
+      />
+      <path
+        d="M14.2 13.1L19.1 16.25L14.2 19.4V17.15L15.8 16.25L14.2 15.35V13.1Z"
+        fill="#dc2626"
+      />
+      <path
+        d="M25.2 4.5L25.85 6.15L27.5 6.8L25.85 7.45L25.2 9.1L24.55 7.45L22.9 6.8L24.55 6.15L25.2 4.5Z"
+        fill="#fef08a"
+      />
+    </svg>
+  );
+}

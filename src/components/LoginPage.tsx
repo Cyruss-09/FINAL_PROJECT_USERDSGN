@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { UserAccount } from '../types/game';
-import { ArrowLeftIcon, GamepadIcon, LockIcon, SparklesIcon } from './Icons';
+import { ArrowLeftIcon, LockIcon, NovaPlayLogoIcon, SparklesIcon } from './Icons';
 
 interface StoredAccount extends UserAccount {
   password: string;
@@ -134,8 +134,8 @@ export function LoginPage({ onLogin, onCancel }: LoginPageProps) {
         {/* Header */}
         <div className="border-b border-slate-100 bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 px-6 py-7 text-white">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg shadow-red-600/30">
-              <GamepadIcon className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-lg shadow-red-600/30">
+              <NovaPlayLogoIcon className="h-6 w-6" />
             </div>
             <div>
               <h1 className="font-display text-xl font-bold tracking-tight">

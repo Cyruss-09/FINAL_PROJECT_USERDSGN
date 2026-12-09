@@ -3,7 +3,7 @@ import { BrowsePage } from './components/BrowsePage';
 import { GameDetailsPage } from './components/GameDetailsPage';
 import { GameLauncherModal } from './components/GameLauncherModal';
 import { HomePage } from './components/HomePage';
-import { GamepadIcon } from './components/Icons';
+import { NovaPlayLogoIcon } from './components/Icons';
 import { LibraryPage } from './components/LibraryPage';
 import { LoginPage } from './components/LoginPage';
 import { Navbar } from './components/Navbar';
@@ -360,7 +360,9 @@ export function App() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
-            <GamepadIcon className="h-5 w-5 text-red-600" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-700 text-white shadow-xs">
+              <NovaPlayLogoIcon className="h-4 w-4" />
+            </div>
             <div>
               <span className="font-display font-bold text-slate-900">
                 NOVA<span className="text-red-600">PLAY</span>

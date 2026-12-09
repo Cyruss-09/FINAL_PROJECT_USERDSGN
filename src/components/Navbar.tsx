@@ -5,9 +5,9 @@ import { formatPeso } from "../utils/currency";
 import { GameArtwork } from "./GameArtwork";
 
 import {
-  GamepadIcon,
   LockIcon,
   MoonIcon,
+  NovaPlayLogoIcon,
   SearchIcon,
   SunIcon,
   UnlockIcon,
@@ -90,8 +90,8 @@ export function Navbar({
             onClick={() => onNavigate("home")}
             className="group flex items-center gap-2.5 text-left focus:outline-none"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-md shadow-red-600/25 transition-transform group-hover:scale-105">
-              <GamepadIcon className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 via-red-600 to-rose-800 text-white shadow-md shadow-red-600/30 ring-1 ring-red-400/30 transition-transform group-hover:scale-105">
+              <NovaPlayLogoIcon className="h-6 w-6" />
             </div>
             <div>
               <span className="font-display block text-lg font-bold tracking-tight text-slate-900">
